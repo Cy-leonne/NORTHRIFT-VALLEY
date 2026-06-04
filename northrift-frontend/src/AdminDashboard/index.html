@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 0; }
+    header { background: #1a3a8a; color: #fff; padding: 1rem; text-align: center; }
+    main { padding: 2rem; }
+    .card { background: #fff; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 1rem; margin-bottom: 1rem; }
+    textarea { width: 100%; padding: 0.5rem; margin: 0.5rem 0; }
+    button { background: #1a3a8a; color: #fff; border: none; padding: 0.75rem 1.5rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Dashboard</h1>
+  </header>
+  <main>
+    <!-- Editable Sections -->
+    <div class="card">
+      <h2>Edit Website Sections</h2>
+      <form id="updateSectionForm">
+        <select id="section">
+          <option value="about">About</option>
+          <option value="departments">Departments</option>
+          <option value="mission">Mission</option>
+          <option value="contact">Contact</option>
+        </select>
+        <textarea id="content" placeholder="Section content will load here..." required></textarea>
+        <button type="submit">Update Section</button>
+      </form>
+    </div>
+
+    <!-- Messages -->
+    <div class="card">
+      <h2>Messages</h2>
+      <table id="messagesTable" border="1" width="100%">
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Message</th><th>Date</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <!-- Statistics -->
+    <div class="card">
+      <h2>Statistics</h2>
+      <p>Total Users Logged In: <span id="totalUsers">0</span></p>
+      <p>Total Messages Sent: <span id="totalMessages">0</span></p>
+    </div>
+  </main>
+
+  <script>
+    const token = localStorage.getItem('token');
+
+    // Load section content dynamically
+    document.getElementById('section').addEventListener('change', async e => {
+      const section = e.target.value;
+      const res = await fetch(`http://localhost:5000/content/${section}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      document.getElementById('content').value = data.content || '';
+    });
+
+    // Update section
+    document.getElementById('updateSectionForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const section = document.getElementById('section').value;
+      const content = document.getElementById('content').value;
+      const res = await fetch('http://localhost:5000/content/update-section', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ section, content })
+      });
+      const data = await res.json();
+      alert(data.message);
+    });
+
+    // Load messages
+    fetch('http://localhost:5000/contact', {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('totalMessages').textContent = data.length;
+        const table = document.querySelector('#messagesTable tbody');
+        data.forEach(msg => {
+          const row = document.createElement('tr');
+          row.innerHTML = `<td>${msg.name}</td><td>${msg.email}</td><td>${msg.message}</td><td>${new Date(msg.createdAt).toLocaleString()}</td>`;
+          table.appendChild(row);
+        });
+      });
+
+    // Load user stats
+    fetch('http://localhost:5000/admin/stats', {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('totalUsers').textContent = data.totalUsers;
+      });
+  </script>
+</body>
+</html>

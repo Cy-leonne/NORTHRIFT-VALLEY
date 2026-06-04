@@ -1,0 +1,10 @@
+This folder contains older frontend experiments.
+
+Single source of truth:
+  northrift-backend/public/index.html
+
+Run:
+  cd northrift-backend
+  npm install
+  npm start
+

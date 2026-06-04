@@ -1,0 +1,1867 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NORTH RIFT VALLEY CHURCH</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body{
+scroll-behavior:smooth;
+}
+
+.section{
+display:none;
+animation:fadeIn 0.7s ease-in-out;
+}
+
+.section.active{
+display:block;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.card{
+transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.card:hover{
+transform:translateY(-10px);
+transition:0.4s;
+}
+
+.selected-department {
+position: relative;
+transform: translateY(-10px) scale(1.02);
+box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+border: 2px solid #F59E0B;
+background-color: #FEF3C7;
+z-index: 20;
+}
+
+.hero-bg{
+background-image:url('https://images.unsplash.com/photo-1519491050282-cf00c82424b4?q=80&w=1200');
+background-size:cover;
+background-position:center;
+}
+</style>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+<header class="bg-blue-900 text-white shadow-lg sticky top-0 z-50">
+<div class="container mx-auto flex items-center p-4">
+  <div class="flex items-center gap-3">
+    <img src="http://localhost:5000/uploads/sda%20logo.png" alt="North Rift Valley Church Logo" class="w-16 h-16 rounded-full shadow-lg">
+    <h1 id="site-title" class="text-2xl font-bold cursor-pointer select-none" title="Tip: visit /admin to access the admin dashboard">
+      North Rift Valley Church
+    </h1>
+  </div>
+
+  <nav class="hidden md:flex flex-1 justify-center space-x-6">
+    <button type="button" onclick="event.preventDefault(); showSection('home')" class="hover:text-yellow-400">Home</button>
+    <div class="relative inline-block">
+      <button id="about-toggle" type="button" class="hover:text-yellow-400 flex items-center gap-2">
+        About
+        <span id="about-icon" class="inline-block translate-y-[1px]">▾</span>
+      </button>
+      <div id="about-menu" class="hidden absolute left-0 mt-3 w-56 bg-white text-gray-800 rounded-2xl shadow-xl overflow-hidden">
+        <button type="button" onclick="event.preventDefault(); showSection('about')" class="block w-full text-left px-4 py-3 hover:bg-gray-100">About</button>
+        <button type="button" onclick="event.preventDefault(); showSection('leadership')" class="block w-full text-left px-4 py-3 hover:bg-gray-100">Leadership</button>
+        <button type="button" onclick="event.preventDefault(); showSection('chairman-message')" class="block w-full text-left px-4 py-3 hover:bg-gray-100">Message from Chairman</button>
+        <button type="button" onclick="event.preventDefault(); showSection('secretary-message')" class="block w-full text-left px-4 py-3 hover:bg-gray-100">Message from Executive Secretary</button>
+        <button type="button" onclick="event.preventDefault(); showSection('treasurer-message')" class="block w-full text-left px-4 py-3 hover:bg-gray-100">Message from Treasurer</button>
+        <button type="button" onclick="event.preventDefault(); showSection('mission')" class="block w-full text-left px-4 py-3 hover:bg-gray-100">Mission</button>
+        <button type="button" onclick="event.preventDefault(); showSection('vision')" class="block w-full text-left px-4 py-3 hover:bg-gray-100">Vision</button>
+      </div>
+    </div>
+    <div class="relative inline-block">
+      <button id="departments-toggle" type="button" class="hover:text-yellow-400 flex items-center gap-2">
+        Departments
+        <span id="departments-icon" class="inline-block translate-y-[1px]">▾</span>
+      </button>
+      <div id="departments-menu" class="hidden absolute left-0 mt-3 w-64 bg-white text-gray-800 rounded-2xl shadow-xl overflow-hidden">
+        <button onclick="goToMinistry('departments','ministry-youth')" class="block w-full text-left px-4 py-3 hover:bg-gray-100">Youth Ministry</button>
+        <button onclick="goToMinistry('departments','ministry-music')" class="block w-full text-left px-4 py-3 hover:bg-gray-100">Music Ministry</button>
+        <button onclick="goToMinistry('departments','ministry-stewardship')" class="block w-full text-left px-4 py-3 hover:bg-gray-100">Stewardship</button>
+        <button onclick="goToMinistry('departments','ministry-children')" class="block w-full text-left px-4 py-3 hover:bg-gray-100">Children Ministry</button>
+        <button onclick="goToMinistry('departments','ministry-women')" class="block w-full text-left px-4 py-3 hover:bg-gray-100">Women's Ministry</button>
+        <button onclick="goToMinistry('departments','ministry-men')" class="block w-full text-left px-4 py-3 hover:bg-gray-100">Men's Ministry</button>
+        <button onclick="goToMinistry('departments','ministry-media')" class="block w-full text-left px-4 py-3 hover:bg-gray-100">Media Department</button>
+      </div>
+    </div>
+    <button type="button" onclick="event.preventDefault(); showSection('contact')" class="hover:text-yellow-400">Contact</button>
+    <button type="button" onclick="event.preventDefault(); showSection('gallery')" class="hover:text-yellow-400">Gallery</button>
+  </nav>
+
+<button id="menu-btn" class="md:hidden text-3xl">
+☰
+</button>
+
+</div>
+
+<div id="mobile-menu" class="hidden md:hidden bg-blue-800 text-center py-4 space-y-2">
+  <button type="button" onclick="event.preventDefault(); showSection('home')" class="block w-full py-2">Home</button>
+
+  <button id="mobile-about-toggle" type="button" class="w-full py-2 flex items-center justify-center gap-2">
+    About <span id="mobile-about-icon">▾</span>
+  </button>
+  <div id="mobile-about-menu" class="hidden px-4 pb-2 space-y-2">
+    <button type="button" onclick="event.preventDefault(); showSection('about'); closeMobileMenus();" class="block w-full bg-blue-700/40 rounded-xl py-2">About</button>
+    <button type="button" onclick="event.preventDefault(); showSection('leadership'); closeMobileMenus();" class="block w-full bg-blue-700/40 rounded-xl py-2">Leadership</button>
+    <button type="button" onclick="event.preventDefault(); showSection('chairman-message'); closeMobileMenus();" class="block w-full bg-blue-700/40 rounded-xl py-2">Message from Chairman</button>
+    <button type="button" onclick="event.preventDefault(); showSection('secretary-message'); closeMobileMenus();" class="block w-full bg-blue-700/40 rounded-xl py-2">Message from Executive Secretary</button>
+    <button type="button" onclick="event.preventDefault(); showSection('treasurer-message'); closeMobileMenus();" class="block w-full bg-blue-700/40 rounded-xl py-2">Message from Treasurer</button>
+    <button type="button" onclick="event.preventDefault(); showSection('mission'); closeMobileMenus();" class="block w-full bg-blue-700/40 rounded-xl py-2">Mission</button>
+    <button type="button" onclick="event.preventDefault(); showSection('vision'); closeMobileMenus();" class="block w-full bg-blue-700/40 rounded-xl py-2">Vision</button>
+  </div>
+
+  <button id="mobile-departments-toggle" type="button" class="w-full py-2 flex items-center justify-center gap-2">
+    Departments <span id="mobile-departments-icon">▾</span>
+  </button>
+  <div id="mobile-departments-menu" class="hidden px-4 pb-2 space-y-2">
+    <button onclick="goToMinistry('departments','ministry-youth'); closeMobileMenus();" class="block w-full bg-blue-700/40 rounded-xl py-2">Youth Ministry</button>
+    <button onclick="goToMinistry('departments','ministry-music'); closeMobileMenus();" class="block w-full bg-blue-700/40 rounded-xl py-2">Music Ministry</button>
+    <button onclick="goToMinistry('departments','ministry-stewardship'); closeMobileMenus();" class="block w-full bg-blue-700/40 rounded-xl py-2">Stewardship</button>
+    <button onclick="goToMinistry('departments','ministry-children'); closeMobileMenus();" class="block w-full bg-blue-700/40 rounded-xl py-2">Children Ministry</button>
+    <button onclick="goToMinistry('departments','ministry-women'); closeMobileMenus();" class="block w-full bg-blue-700/40 rounded-xl py-2">Women's Ministry</button>
+    <button onclick="goToMinistry('departments','ministry-men'); closeMobileMenus();" class="block w-full bg-blue-700/40 rounded-xl py-2">Men's Ministry</button>
+    <button onclick="goToMinistry('departments','ministry-media'); closeMobileMenus();" class="block w-full bg-blue-700/40 rounded-xl py-2">Media Department</button>
+  </div>
+
+  <button type="button" onclick="event.preventDefault(); showSection('contact'); closeMobileMenus();" class="block w-full py-2">Contact</button>
+  <button type="button" onclick="event.preventDefault(); showSection('gallery'); closeMobileMenus();" class="block w-full py-2">Gallery</button>
+  <button type="button" onclick="event.preventDefault(); showSection('downloads'); closeMobileMenus();" class="block w-full py-2">Downloads</button>
+</div>
+</header>
+
+<!-- Hidden admin access available via /admin or fallback with double-click/Ctrl+Alt+A -->
+<div id="admin-fab" class="hidden fixed bottom-5 right-5 z-[60]">
+  <button id="admin-open" type="button" class="bg-blue-900 hover:bg-blue-700 text-white px-4 py-3 rounded-2xl shadow-xl font-bold">
+    Admin
+  </button>
+</div>
+
+<!-- Admin modal (login + optional first-admin registration) -->
+<div id="admin-modal" class="hidden fixed inset-0 z-[70]">
+  <div class="absolute inset-0 bg-black/60"></div>
+  <div class="relative mx-auto mt-20 w-[95%] max-w-xl bg-white rounded-3xl shadow-2xl overflow-hidden">
+    <div class="flex items-center justify-between px-6 py-4 bg-blue-900 text-white">
+      <div class="font-bold text-xl">Admin Access</div>
+      <button id="admin-close" type="button" class="text-2xl leading-none px-3 py-1 rounded-xl hover:bg-white/10">×</button>
+    </div>
+    <div class="p-6 space-y-6">
+      <div class="text-gray-700">
+        This login is hidden from the public. Only accounts with <span class="font-bold">role: admin</span> or <span class="font-bold">role: superadmin</span> will unlock the admin panel.
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <form id="admin-login-form" class="space-y-3">
+          <h3 class="text-xl font-bold">Login</h3>
+          <input id="admin-login-email" type="email" placeholder="Email" class="w-full border p-3 rounded-xl" required>
+          <input id="admin-login-password" type="password" placeholder="Password" class="w-full border p-3 rounded-xl" required>
+          <button type="submit" class="w-full bg-blue-900 text-white px-6 py-3 rounded-xl hover:bg-blue-700 transition font-bold">
+            Login
+          </button>
+          <div id="admin-login-msg" class="text-sm text-gray-600"></div>
+        </form>
+
+        <form id="admin-register-form" class="space-y-3">
+          <h3 class="text-xl font-bold">Register</h3>
+          <div class="text-sm text-gray-600">
+            Bootstrap roles: <span class="font-bold">1st</span> register becomes <span class="font-bold">superadmin</span>, <span class="font-bold">2nd</span> becomes <span class="font-bold">admin</span>.
+          </div>
+          <input id="admin-register-name" type="text" placeholder="Full name" class="w-full border p-3 rounded-xl" required>
+          <input id="admin-register-email" type="email" placeholder="Email" class="w-full border p-3 rounded-xl" required>
+          <input id="admin-register-password" type="password" placeholder="Password" class="w-full border p-3 rounded-xl" required>
+          <button type="submit" class="w-full bg-gray-900 text-white px-6 py-3 rounded-xl hover:bg-gray-700 transition font-bold">
+            Register
+          </button>
+          <div id="admin-register-msg" class="text-sm text-gray-600"></div>
+        </form>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 bg-blue-50 rounded-2xl p-4">
+        <div>
+          <div class="font-bold">Status</div>
+          <div id="admin-auth-status" class="text-sm text-gray-700">Locked</div>
+        </div>
+        <button id="admin-logout" type="button" class="hidden bg-white border px-4 py-2 rounded-xl hover:bg-gray-50 font-bold">
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="home" class="section active">
+
+<!-- Top bar with search and downloads -->
+<div class="bg-blue-900 text-white py-6 px-6 flex justify-end items-center space-x-4">
+  <div class="flex items-center space-x-2">
+    <input type="text" id="search-input" placeholder="Search..." class="px-3 py-1 rounded text-black">
+    <button onclick="performSearch()" id="searchButton" class="bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-1 rounded">Search</button>
+    <span id="searchLoading" class="hidden inline-flex items-center gap-2 bg-white text-black px-3 py-1 rounded text-sm">
+      <svg class="animate-spin h-4 w-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+      </svg>
+      Searching...
+    </span>
+  </div>
+  <button type="button" onclick="event.preventDefault(); showSection('downloads')" class="bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded font-bold">Downloads</button>
+</div>
+
+<div class="relative">
+  <div class="relative w-full md:absolute md:inset-y-0 md:right-0 md:w-44 bg-[#4F6F92] text-white flex flex-col items-center py-10 space-y-6 z-20 rounded-b-3xl md:rounded-none">
+    <div class="flex flex-col items-center gap-4 px-3">
+      <img src="http://localhost:5000/uploads/sda%20logo.png" alt="North Rift Valley Church logo" class="h-20 w-20 rounded-full object-cover border-2 border-white shadow-lg" />
+    </div>
+    <div class="px-4 text-center text-sm leading-relaxed text-white/80">
+      A vibrant church community serving families, youth, and ministry across the region.
+    </div>
+  </div>
+
+  <div class="flex">
+    <div class="flex-1">
+      <div class="hero-bg h-screen flex items-center justify-center text-white">
+        <div class="bg-black/60 p-10 rounded-3xl text-center max-w-3xl">
+          <h2 class="text-5xl md:text-6xl font-bold mb-6">
+            Welcome To North Rift Valley Church
+          </h2>
+          <p class="text-xl mb-8">
+            A place where faith grows, lives are transformed, and hope is shared with the community.
+          </p>
+          <button type="button" onclick="event.preventDefault(); showSection('about')" class="bg-yellow-500 hover:bg-yellow-600 text-black px-8 py-4 rounded-xl font-bold">
+            Learn More
+          </button>
+        </div>
+      </div>
+
+      <div class="py-20 bg-white text-center px-6">
+        <h2 class="text-4xl font-bold mb-6">
+          Who We Are
+        </h2>
+        <p class="max-w-4xl mx-auto text-lg text-gray-700">
+          North Rift Valley Church is a Christ-centered family dedicated to worship,
+          discipleship, community service, prayer, and spiritual growth.
+          We believe in building strong families, empowering youth,
+          and sharing God’s love through ministry and outreach.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="about" class="section py-24 bg-white">
+
+<div class="container mx-auto px-6">
+
+<h2 class="text-5xl font-bold text-center mb-10">
+About Our Church
+</h2>
+
+<!-- Mission/Vision are separate sections (see header dropdown) -->
+
+<p id="aboutContent" class="text-lg text-center max-w-4xl mx-auto mb-10">
+Founded with a vision to spread the gospel and serve the community,
+our church continues to inspire people through worship, fellowship,
+community programs, and biblical teaching.
+</p>
+
+<div class="grid md:grid-cols-2 gap-10">
+
+<div id="about-mission" class="bg-gray-100 p-8 rounded-3xl shadow-lg card">
+<h3 class="text-3xl font-bold mb-4">Our Mission</h3>
+<p>
+To preach the gospel of Jesus Christ,
+serve humanity with compassion,
+and help believers grow spiritually.
+</p>
+</div>
+
+<div id="about-vision" class="bg-gray-100 p-8 rounded-3xl shadow-lg card">
+<h3 class="text-3xl font-bold mb-4">Our Vision</h3>
+<p>
+Building a spiritually strong,
+loving, and united church community
+that transforms lives through faith.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="departments" class="section py-24 bg-gray-100">
+
+<div class="container mx-auto px-6">
+
+<h2 class="text-5xl font-bold text-center mb-14">
+Church Departments
+</h2>
+
+<!-- Editable intro text (admin-managed) -->
+<p id="departmentsContent" class="text-lg text-center max-w-4xl mx-auto mb-12 text-gray-700">
+  Explore our ministries and departments serving the church and community.
+</p>
+
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+<div id="ministry-youth" class="bg-white p-8 rounded-3xl shadow-lg card scroll-mt-28">
+<h3 class="text-2xl font-bold mb-4">Youth Ministry</h3>
+<p id="ministryYouthContent">
+Helping young people grow spiritually, emotionally, and socially.
+</p>
+</div>
+
+<div id="ministry-music" class="bg-white p-8 rounded-3xl shadow-lg card scroll-mt-28">
+<h3 class="text-2xl font-bold mb-4">Music Ministry</h3>
+<p id="ministryMusicContent">
+Leading worship through praise, instruments, and inspirational music.
+</p>
+</div>
+
+<div id="ministry-stewardship" class="bg-white p-8 rounded-3xl shadow-lg card scroll-mt-28">
+<h3 class="text-2xl font-bold mb-4">Stewardship</h3>
+<p id="ministryStewardshipContent">
+Encouraging responsible Christian living and faithful service.
+</p>
+</div>
+
+<div id="ministry-children" class="bg-white p-8 rounded-3xl shadow-lg card scroll-mt-28">
+<h3 class="text-2xl font-bold mb-4">Children Ministry</h3>
+<p id="ministryChildrenContent">
+Teaching children biblical values and nurturing spiritual growth.
+</p>
+</div>
+
+<div id="ministry-women" class="bg-white p-8 rounded-3xl shadow-lg card scroll-mt-28">
+<h3 class="text-2xl font-bold mb-4">Women's Ministry</h3>
+<p id="ministryWomenContent">
+Supporting women through prayer, mentorship, and fellowship.
+</p>
+</div>
+
+<div id="ministry-men" class="bg-white p-8 rounded-3xl shadow-lg card scroll-mt-28">
+<h3 class="text-2xl font-bold mb-4">Men's Ministry</h3>
+<p id="ministryMenContent">
+Helping men become spiritual leaders in their homes and community.
+</p>
+</div>
+
+<div id="ministry-media" class="bg-white p-8 rounded-3xl shadow-lg card scroll-mt-28">
+<h3 class="text-2xl font-bold mb-4">Media Department</h3>
+<p id="ministryMediaContent">
+Managing livestreams, church communication, photography, and media outreach.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="mission" class="section py-24 bg-blue-50">
+
+<div class="container mx-auto px-6 text-center">
+
+<h2 class="text-5xl font-bold mb-8">Mission</h2>
+
+<p id="missionContent" class="text-lg max-w-4xl mx-auto mb-6">
+Our mission is to share the gospel,
+serve the community,
+and help people experience the love of God.
+</p>
+
+<p class="text-lg max-w-4xl mx-auto text-gray-700">
+Discover our vision on the Vision page.
+</p>
+
+</div>
+</section>
+
+<section id="vision" class="section py-24 bg-blue-50">
+  <div class="container mx-auto px-6 text-center">
+    <h2 class="text-5xl font-bold mb-8">Vision</h2>
+    <p id="visionContent" class="text-lg max-w-4xl mx-auto">
+      Our vision is to create a welcoming church family where lives are transformed through worship, prayer, and discipleship.
+    </p>
+  </div>
+</section>
+
+<!-- Admin Dashboard (hidden until admin logs in) -->
+<section id="admin" class="section py-24 bg-gray-100">
+  <div class="container mx-auto px-6">
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-10">
+      <div class="flex items-center gap-4">
+        <img src="http://localhost:5000/uploads/sda%20logo.png" alt="North Rift Valley Church logo" class="h-20 w-20 rounded-full object-cover border-2 border-blue-900 shadow-lg" />
+        <div>
+          <h2 class="text-5xl font-bold">Admin Dashboard</h2>
+          <p class="text-gray-700 mt-2">Edit and update public website content, review messages, and view stats.</p>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-3">
+        <span id="admin-badge" class="hidden bg-green-100 text-green-800 px-4 py-2 rounded-full font-bold">Admin</span>
+        <button id="admin-logout-top" type="button" class="hidden bg-white border px-5 py-3 rounded-xl hover:bg-gray-50 font-bold">
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-10">
+      <div class="bg-white p-8 rounded-3xl shadow-lg">
+        <h3 class="text-2xl font-bold mb-5">Edit Website Sections</h3>
+        <form id="admin-update-section-form" class="space-y-5">
+          <select id="admin-section" class="w-full border p-4 rounded-xl">
+            <option value="about">About</option>
+            <option value="departments">Departments</option>
+            <option value="mission">Mission</option>
+            <option value="contact">Contact</option>
+            <option value="vision">Vision</option>
+            <option value="ministry_youth">Ministry: Youth</option>
+            <option value="ministry_music">Ministry: Music</option>
+            <option value="ministry_stewardship">Ministry: Stewardship</option>
+            <option value="ministry_children">Ministry: Children</option>
+            <option value="ministry_women">Ministry: Women</option>
+            <option value="ministry_men">Ministry: Men</option>
+            <option value="ministry_media">Ministry: Media</option>
+            <option value="social_facebook">Link: Facebook</option>
+            <option value="social_youtube">Link: YouTube</option>
+            <option value="social_instagram">Link: Instagram</option>
+            <option value="social_tiktok">Link: TikTok</option>
+          </select>
+          <textarea id="admin-content" class="w-full border p-4 rounded-xl h-44" placeholder="Section content will load here..." required></textarea>
+          <div class="flex flex-wrap gap-3">
+            <button type="submit" class="bg-blue-900 text-white px-8 py-4 rounded-xl hover:bg-blue-700 transition font-bold">
+              Update Section
+            </button>
+            <button id="admin-reload" type="button" class="bg-white border px-8 py-4 rounded-xl hover:bg-gray-50 transition font-bold">
+              Reload
+            </button>
+          </div>
+          <div id="admin-save-msg" class="text-sm text-gray-600"></div>
+        </form>
+      </div>
+
+      <div class="bg-white p-8 rounded-3xl shadow-lg">
+        <h3 class="text-2xl font-bold mb-5">Statistics</h3>
+        <div class="grid grid-cols-3 gap-4 mb-8">
+          <div class="bg-gray-50 p-5 rounded-2xl">
+            <div class="text-gray-600 text-sm">Users</div>
+            <div id="admin-totalUsers" class="text-3xl font-bold">—</div>
+          </div>
+          <div class="bg-gray-50 p-5 rounded-2xl">
+            <div class="text-gray-600 text-sm">Messages</div>
+            <div id="admin-totalMessages" class="text-3xl font-bold">—</div>
+          </div>
+          <div class="bg-gray-50 p-5 rounded-2xl">
+            <div class="text-gray-600 text-sm">Sections</div>
+            <div id="admin-totalSections" class="text-3xl font-bold">—</div>
+          </div>
+        </div>
+
+        <h3 class="text-2xl font-bold mb-4">Messages</h3>
+        <div id="admin-messages-hint" class="text-gray-600 mb-3">Loading…</div>
+        <div class="overflow-auto max-h-[420px] border rounded-2xl">
+          <table class="min-w-full text-left text-sm">
+            <thead class="sticky top-0 bg-gray-50">
+              <tr>
+                <th class="p-3 font-bold">Name</th>
+                <th class="p-3 font-bold">Email</th>
+                <th class="p-3 font-bold">Message</th>
+                <th class="p-3 font-bold">Date</th>
+                <th class="p-3 font-bold">Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-messages-body" class="divide-y"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mx-auto px-6 mt-12">
+      <div class="bg-white p-8 rounded-3xl shadow-lg">
+        <div class="flex flex-wrap gap-3 mb-6">
+          <button type="button" class="admin-tab-btn bg-blue-900 text-white px-5 py-3 rounded-xl font-bold" data-tab="leadershipPanel">Leadership</button>
+          <button type="button" class="admin-tab-btn bg-white border px-5 py-3 rounded-xl font-bold" data-tab="officialMessagesPanel">Official Messages</button>
+          <button type="button" class="admin-tab-btn bg-white border px-5 py-3 rounded-xl font-bold" data-tab="galleryPanel">Gallery</button>
+          <button type="button" class="admin-tab-btn bg-white border px-5 py-3 rounded-xl font-bold" data-tab="downloadsPanel">Downloads</button>
+          <button type="button" class="admin-tab-btn bg-white border px-5 py-3 rounded-xl font-bold" data-tab="searchPanel">Search</button>
+        </div>
+
+        <div id="leadershipPanel" class="admin-panel-section">
+          <h3 class="text-2xl font-bold mb-5">Leadership Management</h3>
+          <form id="leaderForm" class="space-y-4">
+            <input type="hidden" id="leaderId" />
+            <input id="leaderName" type="text" class="w-full border p-4 rounded-xl" placeholder="Name" required />
+            <input id="leaderRole" type="text" class="w-full border p-4 rounded-xl" placeholder="Role" required />
+            <textarea id="leaderBio" class="w-full border p-4 rounded-xl" placeholder="Bio"></textarea>
+            <div>
+              <label class="text-sm text-gray-600">Profile Picture</label>
+              <input id="leaderProfilePicture" type="file" accept="image/*" class="w-full mt-2" />
+            </div>
+            <div id="leaderPhotoPreview" class="text-sm text-gray-600"></div>
+            <div class="flex flex-wrap gap-3 mt-4">
+              <button type="submit" class="bg-blue-900 text-white px-6 py-3 rounded-xl font-bold">Save Leader</button>
+              <button id="leaderCancelBtn" type="button" class="bg-white border px-6 py-3 rounded-xl font-bold">Cancel</button>
+            </div>
+          </form>
+          <div class="mt-8 overflow-auto max-h-[360px] border rounded-2xl">
+            <table class="min-w-full text-left text-sm">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="p-3 font-bold">Photo</th>
+                  <th class="p-3 font-bold">Name</th>
+                  <th class="p-3 font-bold">Role</th>
+                  <th class="p-3 font-bold">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="leadersTable" class="divide-y"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="officialMessagesPanel" class="admin-panel-section hidden">
+          <h3 class="text-2xl font-bold mb-5">Official Messages</h3>
+          <form id="messageForm" class="space-y-4">
+            <select id="officialSelect" class="w-full border p-4 rounded-xl">
+              <option value="chairman">Chairman</option>
+              <option value="executive-secretary">Executive Secretary</option>
+              <option value="treasurer">Treasurer</option>
+            </select>
+            <input id="officialName" type="text" class="w-full border p-4 rounded-xl" placeholder="Official name (e.g., John Doe)" />
+            <textarea id="messageText" class="w-full border p-4 rounded-xl" placeholder="Message content" required></textarea>
+            <div>
+              <label class="text-sm text-gray-600">Profile Picture</label>
+              <input id="officialProfilePicture" type="file" accept="image/*" class="w-full mt-2" />
+            </div>
+            <div id="officialPicturePreview" class="text-sm text-gray-600"></div>
+            <div class="flex gap-3 mt-4">
+              <button type="submit" class="bg-blue-900 text-white px-6 py-3 rounded-xl font-bold">Save Message</button>
+            </div>
+            <div id="messageHint" class="text-sm text-gray-600"></div>
+          </form>
+        </div>
+
+        <div id="galleryPanel" class="admin-panel-section hidden">
+          <h3 class="text-2xl font-bold mb-5">Gallery Management</h3>
+          <form id="galleryForm" class="space-y-4">
+            <input type="hidden" id="galleryId" />
+            <input id="galleryCaption" type="text" class="w-full border p-4 rounded-xl" placeholder="Caption" required />
+            <div>
+              <label class="text-sm text-gray-600">Image</label>
+              <input id="galleryImage" type="file" accept="image/*" class="w-full mt-2" />
+            </div>
+            <div id="galleryImagePreview" class="text-sm text-gray-600"></div>
+            <div class="flex gap-3 mt-4">
+              <button type="submit" class="bg-blue-900 text-white px-6 py-3 rounded-xl font-bold">Save Image</button>
+              <button id="galleryCancelBtn" type="button" class="bg-white border px-6 py-3 rounded-xl font-bold">Cancel</button>
+            </div>
+            <div id="galleryHint" class="text-sm text-gray-600"></div>
+          </form>
+          <div class="mt-8 overflow-auto max-h-[360px] border rounded-2xl">
+            <table class="min-w-full text-left text-sm">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="p-3 font-bold">Preview</th>
+                  <th class="p-3 font-bold">Caption</th>
+                  <th class="p-3 font-bold">Added</th>
+                  <th class="p-3 font-bold">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="galleryTable" class="divide-y"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="downloadsPanel" class="admin-panel-section hidden">
+          <h3 class="text-2xl font-bold mb-5">Downloads Management</h3>
+          <form id="downloadForm" class="space-y-4">
+            <input type="hidden" id="downloadId" />
+            <input id="downloadTitle" type="text" class="w-full border p-4 rounded-xl" placeholder="Document title" required />
+            <textarea id="downloadDescription" class="w-full border p-4 rounded-xl" placeholder="Description"></textarea>
+            <div>
+              <label class="text-sm text-gray-600">PDF Document</label>
+              <input id="downloadFile" type="file" accept="application/pdf" class="w-full mt-2" />
+            </div>
+            <div id="downloadFilePreview" class="text-sm text-gray-600"></div>
+            <div class="flex gap-3 mt-4">
+              <button type="submit" class="bg-blue-900 text-white px-6 py-3 rounded-xl font-bold">Save Document</button>
+              <button id="downloadCancelBtn" type="button" class="bg-white border px-6 py-3 rounded-xl font-bold">Cancel</button>
+            </div>
+            <div id="downloadHint" class="text-sm text-gray-600"></div>
+          </form>
+          <div class="mt-8 overflow-auto max-h-[360px] border rounded-2xl">
+            <table class="min-w-full text-left text-sm">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th class="p-3 font-bold">Title</th>
+                  <th class="p-3 font-bold">Description</th>
+                  <th class="p-3 font-bold">File</th>
+                  <th class="p-3 font-bold">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="downloadsTable" class="divide-y"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="searchPanel" class="admin-panel-section hidden">
+          <h3 class="text-2xl font-bold mb-5">Search Site Content</h3>
+          <form id="adminSearchForm" class="flex flex-wrap gap-3 mb-4">
+            <input id="adminSearchQuery" type="search" class="w-full md:flex-1 border p-4 rounded-xl" placeholder="Search all content..." required />
+            <button type="submit" class="bg-blue-900 text-white px-6 py-3 rounded-xl font-bold">Search</button>
+          </form>
+          <div id="searchResults" class="space-y-4 text-sm text-gray-700"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section py-24 bg-white">
+  <div class="container mx-auto px-6">
+    <h2 class="text-5xl font-bold text-center mb-14">
+      Contact Information
+    </h2>
+
+    <div class="grid md:grid-cols-2 gap-12">
+      <div>
+        <p id="contactContent" class="mb-6 text-lg text-gray-700"></p>
+        <p class="mb-4 text-lg"><strong>Phone:</strong> +254 700 000000</p>
+        <p class="mb-4 text-lg"><strong>Email:</strong> info@gracechurch.org</p>
+        <p class="mb-6 text-lg"><strong>Location:</strong> Nairobi, Kenya</p>
+
+        <h3 class="text-2xl font-bold mb-4">Follow Us</h3>
+        <div class="space-y-3">
+          <p>
+            <a id="facebookLink" href="https://www.facebook.com/NorthRiftValleyChurch" target="_blank" class="text-blue-700 hover:text-blue-900">
+              Facebook
+            </a>
+          </p>
+          <p>
+            <a id="youtubeLink" href="https://www.youtube.com/@NorthRiftValleyChurchTV" target="_blank" class="text-red-600 hover:text-red-800">
+              YouTube
+            </a>
+          </p>
+          <p>
+            <a id="instagramLink" href="https://www.instagram.com/NorthRiftValleyChurch" target="_blank" class="text-pink-600 hover:text-pink-800">
+              Instagram
+            </a>
+          </p>
+          <p>
+            <a id="tiktokLink" href="https://www.tiktok.com/@NorthRiftValleyChurch" target="_blank" class="text-gray-800 hover:text-black">
+              TikTok
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <!-- ✅ Fixed Contact Form -->
+      <form class="space-y-5" action="http://localhost:5000/contact" method="POST">
+        <input
+          type="text"
+          name="name"
+          placeholder="Your Name"
+          class="w-full border p-4 rounded-xl"
+          required
+        >
+        <input
+          type="email"
+          name="email"
+          placeholder="Your Email"
+          class="w-full border p-4 rounded-xl"
+          required
+        >
+        <textarea
+          name="message"
+          placeholder="Your Message"
+          class="w-full border p-4 rounded-xl h-40"
+          required
+        ></textarea>
+        <button
+          type="submit"
+          class="bg-blue-900 text-white px-8 py-4 rounded-xl hover:bg-blue-700 transition"
+        >
+          Send Message
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="section py-24 bg-gray-100">
+  <div class="container mx-auto px-6">
+    <h2 class="text-5xl font-bold text-center mb-14">Gallery</h2>
+    <div id="gallery-container" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto"></div>
+  </div>
+</section>
+
+<!-- Leadership Section -->
+<section id="leadership" class="section py-24 bg-white">
+  <div class="container mx-auto px-6">
+    <h2 class="text-5xl font-bold text-center mb-14">Our Leadership</h2>
+    <div id="leadership-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Leadership members will be loaded here -->
+    </div>
+  </div>
+</section>
+
+<!-- Chairman Message Section -->
+<section id="chairman-message" class="section py-24 bg-gray-50">
+  <div class="container mx-auto px-6">
+    <h2 class="text-5xl font-bold text-center mb-14">Message from the Chairman</h2>
+    <div id="chairman-container" class="max-w-4xl mx-auto">
+      <!-- Chairman message will be loaded here -->
+    </div>
+  </div>
+</section>
+
+<!-- Executive Secretary Message Section -->
+<section id="secretary-message" class="section py-24 bg-white">
+  <div class="container mx-auto px-6">
+    <h2 class="text-5xl font-bold text-center mb-14">Message from the Executive Secretary</h2>
+    <div id="secretary-container" class="max-w-4xl mx-auto">
+      <!-- Secretary message will be loaded here -->
+    </div>
+  </div>
+</section>
+
+<!-- Treasurer Message Section -->
+<section id="treasurer-message" class="section py-24 bg-gray-50">
+  <div class="container mx-auto px-6">
+    <h2 class="text-5xl font-bold text-center mb-14">Message from the Treasurer</h2>
+    <div id="treasurer-container" class="max-w-4xl mx-auto">
+      <!-- Treasurer message will be loaded here -->
+    </div>
+  </div>
+</section>
+
+<!-- Downloads Section -->
+<section id="downloads" class="section py-24 bg-white">
+  <div class="container mx-auto px-6">
+    <h2 class="text-5xl font-bold text-center mb-14">Downloads</h2>
+    <div id="downloads-container" class="max-w-4xl mx-auto">
+      <!-- Downloads will be loaded here -->
+    </div>
+  </div>
+</section>
+
+<!-- Search Results Section -->
+<section id="search-results" class="section py-24 bg-gray-100">
+  <div class="container mx-auto px-6">
+    <h2 class="text-5xl font-bold text-center mb-14">Search Results</h2>
+    <div id="search-results-container" class="max-w-4xl mx-auto">
+      <!-- Search results will be loaded here -->
+    </div>
+  </div>
+</section>
+
+
+<footer class="bg-gray-900 text-white py-14">
+
+<div class="container mx-auto px-6">
+
+<div class="grid md:grid-cols-3 gap-10">
+
+<div>
+<h3 class="text-2xl font-bold mb-4">
+North Rift Valley Church
+</h3>
+
+<p>
+Building Faith, Sharing Hope, Serving Community.
+</p>
+</div>
+
+<div>
+<h3 class="text-2xl font-bold mb-4">
+Legal Notice
+</h3>
+
+<p class="mb-3">
+All website content including text,
+graphics, logos, videos, and images
+belongs to North Rift Valley Church.
+</p>
+
+<p>
+Unauthorized reproduction or distribution
+without written permission is prohibited.
+</p>
+</div>
+
+<div>
+<h3 class="text-2xl font-bold mb-4">
+Privacy & Trademark
+</h3>
+
+<p class="mb-3">
+We respect and protect all personal information shared through this website.
+</p>
+
+<p>
+The church name, logo, and ministry branding are protected trademarks.
+</p>
+</div>
+
+</div>
+
+<div class="border-t border-gray-700 mt-10 pt-6 text-center">
+
+<p class="mb-2">
+© 2026 NORTH RIFT VALLEY CHURCH. All Rights Reserved.
+</p>
+
+<p>
+Designed for worship, fellowship, outreach, and spiritual growth.
+</p>
+
+</div>
+
+</div>
+</footer>
+<script>
+  // Toggle sections
+  function showSection(sectionId) {
+    // Always close dropdowns/menus when navigating
+    try { closeHeaderDropdowns(); } catch {}
+    try { closeMobileMenus(); } catch {}
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenu) mobileMenu.classList.add('hidden');
+
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.classList.add('active');
+      if (sectionId === 'gallery') {
+        loadPublicGallery().catch(() => {});
+      }
+    }
+  }
+
+  function closeHeaderDropdowns() {
+    const deptMenu = document.getElementById('departments-menu');
+    const deptIcon = document.getElementById('departments-icon');
+    if (deptMenu) deptMenu.classList.add('hidden');
+    if (deptIcon) deptIcon.textContent = '▾';
+
+    const aboutMenu = document.getElementById('about-menu');
+    const aboutIcon = document.getElementById('about-icon');
+    if (aboutMenu) aboutMenu.classList.add('hidden');
+    if (aboutIcon) aboutIcon.textContent = '▾';
+  }
+
+  function closeMobileMenus() {
+    const am = document.getElementById('mobile-about-menu');
+    const ai = document.getElementById('mobile-about-icon');
+    if (am) am.classList.add('hidden');
+    if (ai) ai.textContent = '▾';
+    const dm = document.getElementById('mobile-departments-menu');
+    const di = document.getElementById('mobile-departments-icon');
+    if (dm) dm.classList.add('hidden');
+    if (di) di.textContent = '▾';
+  }
+
+  function highlightDepartmentCard(targetId) {
+    const container = document.getElementById('departments');
+    if (!container) return;
+    const cards = container.querySelectorAll('.card');
+    cards.forEach(card => {
+      card.classList.toggle('selected-department', card.id === targetId);
+    });
+  }
+
+  // Navigate to a specific subsection inside a section
+  function goToMinistry(sectionId, targetId) {
+    showSection(sectionId);
+    closeHeaderDropdowns();
+    highlightDepartmentCard(targetId);
+    setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  }
+
+  // Mobile menu toggles
+  (function () {
+    const btn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    }
+
+    const aboutT = document.getElementById('mobile-about-toggle');
+    const aboutM = document.getElementById('mobile-about-menu');
+    const aboutI = document.getElementById('mobile-about-icon');
+    if (aboutT && aboutM) {
+      aboutT.addEventListener('click', () => {
+        aboutM.classList.toggle('hidden');
+        if (aboutI) aboutI.textContent = aboutM.classList.contains('hidden') ? '▾' : '▴';
+      });
+    }
+
+    const deptT = document.getElementById('mobile-departments-toggle');
+    const deptM = document.getElementById('mobile-departments-menu');
+    const deptI = document.getElementById('mobile-departments-icon');
+    if (deptT && deptM) {
+      deptT.addEventListener('click', () => {
+        deptM.classList.toggle('hidden');
+        if (deptI) deptI.textContent = deptM.classList.contains('hidden') ? '▾' : '▴';
+      });
+    }
+  })();
+
+  // Load dynamic content from backend
+  async function loadSection(name) {
+    try {
+      const res = await fetch(`http://localhost:5000/content/${name}`);
+      const data = await res.json();
+      const el = document.getElementById(name + 'Content');
+      if (el) el.innerText = data.content || 'Not available';
+    } catch (err) {
+      console.error('Error loading section:', err);
+    }
+  }
+
+  // Load About, Departments, Mission, Contact sections dynamically
+  ['about', 'departments', 'mission', 'contact'].forEach(loadSection);
+
+  // Handle contact form submission
+  const contactForm = document.querySelector('form[action="http://localhost:5000/contact"]');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(contactForm);
+      const body = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        message: formData.get('message')
+      };
+
+      try {
+        const res = await fetch('http://localhost:5000/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        alert('✅ ' + (data.message || 'Message submitted successfully!'));
+        contactForm.reset();
+      } catch (err) {
+        alert('❌ Error: Failed to submit message');
+        console.error(err);
+      }
+    });
+  }
+</script>
+
+<script>
+  // (Duplicate contact submit handler removed; the handler above is the source of truth.)
+</script>
+
+<!-- Admin panel script (kept separate to avoid touching existing logic) -->
+<script>
+  (function () {
+    const API = 'http://localhost:5000';
+    const tokenKey = 'token';
+
+    function getToken() { return localStorage.getItem(tokenKey); }
+    function setToken(t) { localStorage.setItem(tokenKey, t); }
+    function clearToken() { localStorage.removeItem(tokenKey); }
+
+    function parseJwt(token) {
+      try {
+        const payload = token.split('.')[1];
+        const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+        // JWT uses base64url without padding; atob() expects proper padding.
+        const padded = base64 + '==='.slice((base64.length + 3) % 4);
+        const json = atob(padded);
+        return JSON.parse(json);
+      } catch { return null; }
+    }
+
+    async function api(path, opts = {}) {
+      const headers = Object.assign({}, opts.headers || {});
+      const t = getToken();
+      if (t) headers.Authorization = 'Bearer ' + t;
+      if (opts.body && typeof opts.body === 'string' && !headers['Content-Type']) {
+        headers['Content-Type'] = 'application/json';
+      }
+
+      const res = await fetch(API + path, { ...opts, headers });
+      const ct = res.headers.get('content-type') || '';
+      const data = ct.includes('application/json') ? await res.json() : await res.text();
+      if (!res.ok) {
+        const rawMsg = (data && typeof data === 'object' && (data.error || data.message)) ? (data.error || data.message) : ('Request failed: ' + res.status);
+        const authError = res.status === 401 || res.status === 403;
+        if (authError) {
+          clearToken();
+          await syncAuthUi().catch(() => {});
+          const normalized = String(rawMsg || '').toLowerCase();
+          if (normalized.includes('token') || normalized.includes('access denied') || normalized.includes('not authenticated') || normalized.includes('no token') || normalized.includes('invalid token')) {
+            throw new Error('Session expired or unauthorized. Please log in again.');
+          }
+          throw new Error('Session expired. Please log in again.');
+        }
+        throw new Error(rawMsg);
+      }
+      return data;
+    }
+
+    function resolveAssetUrl(url) {
+      if (!url || typeof url !== 'string') return '';
+      if (url.startsWith('http://') || url.startsWith('https://')) return url;
+      if (url.startsWith('/')) return API + url;
+      return url;
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function fmtDate(d) {
+      try { return new Date(d).toLocaleString(); } catch { return ''; }
+    }
+
+    // Hidden trigger
+    const title = document.getElementById('site-title');
+    const fab = document.getElementById('admin-fab');
+    const openBtn = document.getElementById('admin-open');
+    const modal = document.getElementById('admin-modal');
+    const closeBtn = document.getElementById('admin-close');
+    const logoutBtn = document.getElementById('admin-logout');
+    const logoutTop = document.getElementById('admin-logout-top');
+    const badge = document.getElementById('admin-badge');
+    const authStatus = document.getElementById('admin-auth-status');
+
+    function openModal() { modal.classList.remove('hidden'); }
+    function closeModal() { modal.classList.add('hidden'); }
+
+    if (title) title.addEventListener('dblclick', openModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.altKey && (e.key === 'a' || e.key === 'A')) openModal();
+    });
+    if (openBtn) openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // Forms
+    const loginForm = document.getElementById('admin-login-form');
+    const loginMsg = document.getElementById('admin-login-msg');
+    const regForm = document.getElementById('admin-register-form');
+    const regMsg = document.getElementById('admin-register-msg');
+
+    async function syncAuthUi() {
+      const t = getToken();
+      const payload = t ? parseJwt(t) : null;
+      const isAdmin = payload && (payload.role === 'admin' || payload.role === 'superadmin');
+
+      authStatus.textContent = isAdmin ? ('Unlocked (' + payload.role + ')') : 'Locked';
+      logoutBtn.classList.toggle('hidden', !isAdmin);
+      logoutTop.classList.toggle('hidden', !isAdmin);
+      badge.classList.toggle('hidden', !isAdmin);
+
+      // Show the small FAB only when admin is unlocked (so it stays hidden from public)
+      fab.classList.toggle('hidden', !isAdmin);
+
+      // Debug helper (safe): lets us confirm what role the token contains.
+      // Check DevTools Console for "Admin token payload".
+      if (t) console.log('Admin token payload:', payload);
+
+      return isAdmin;
+    }
+
+    async function bootAdmin() {
+      const isAdmin = await syncAuthUi();
+      if (!isAdmin) return false;
+      // Reveal admin section and allow navigation to it
+      // (We don't add visible nav links to keep it hidden.)
+      try {
+        await loadAdminSectionIntoEditor();
+        await loadStatsAndMessages();
+        await loadAdminAreaData();
+      } catch (e) {
+        console.error(e);
+      }
+      return true;
+    }
+
+    async function ensureAdminOrThrow() {
+      const t = getToken();
+      const payload = t ? parseJwt(t) : null;
+      const ok = await syncAuthUi();
+      if (!ok) {
+        const role = payload?.role ? String(payload.role) : 'none';
+        throw new Error(`Admin access required. (Your role: ${role})`);
+      }
+    }
+
+    loginForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginMsg.textContent = 'Signing in…';
+      try {
+        const email = document.getElementById('admin-login-email').value.trim();
+        const password = document.getElementById('admin-login-password').value;
+        const data = await api('/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password })
+        });
+        setToken(data.token);
+        await ensureAdminOrThrow();
+        loginMsg.textContent = '✅ Logged in successfully!';
+        closeModal();
+        if (window.location.pathname !== '/admin') {
+          history.replaceState(null, '', '/admin');
+        }
+        showSection('admin');
+        await bootAdmin();
+      } catch (err) {
+        loginMsg.textContent = '❌ ' + err.message;
+      }
+    });
+
+    regForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      regMsg.textContent = 'Creating account…';
+      try {
+        const name = document.getElementById('admin-register-name').value.trim();
+        const email = document.getElementById('admin-register-email').value.trim();
+        const password = document.getElementById('admin-register-password').value;
+        await api('/auth/register', {
+          method: 'POST',
+          body: JSON.stringify({ name, email, password })
+        });
+        regMsg.textContent = '✅ Registered! Now login.';
+      } catch (err) {
+        regMsg.textContent = '❌ ' + err.message;
+      }
+    });
+
+    function doLogout() {
+      clearToken();
+      syncAuthUi();
+      history.replaceState(null, '', '/');
+      showSection('home');
+    }
+    logoutBtn?.addEventListener('click', doLogout);
+    logoutTop?.addEventListener('click', doLogout);
+
+    // Admin dashboard logic
+    const adminSectionSel = document.getElementById('admin-section');
+    const adminContentTa = document.getElementById('admin-content');
+    const adminSaveMsg = document.getElementById('admin-save-msg');
+    const adminReload = document.getElementById('admin-reload');
+    const adminUpdateForm = document.getElementById('admin-update-section-form');
+
+    async function loadAdminSectionIntoEditor() {
+      await ensureAdminOrThrow();
+      adminSaveMsg.textContent = '';
+      const section = adminSectionSel.value;
+      const data = await api('/content/' + encodeURIComponent(section), { method: 'GET' });
+      adminContentTa.value = data.content || '';
+    }
+
+    adminSectionSel?.addEventListener('change', () => {
+      loadAdminSectionIntoEditor().catch((e) => (adminSaveMsg.textContent = e.message));
+    });
+    adminReload?.addEventListener('click', () => {
+      loadAdminSectionIntoEditor().catch((e) => (adminSaveMsg.textContent = e.message));
+    });
+
+    function applyToPublic(section, content) {
+      // Default behavior: update <p id="<section>Content"> if present
+      const el = document.getElementById(section + 'Content');
+      if (el) el.innerText = content || '';
+
+      // Special cases
+      const ministryMap = {
+        ministry_youth: 'ministryYouthContent',
+        ministry_music: 'ministryMusicContent',
+        ministry_stewardship: 'ministryStewardshipContent',
+        ministry_children: 'ministryChildrenContent',
+        ministry_women: 'ministryWomenContent',
+        ministry_men: 'ministryMenContent',
+        ministry_media: 'ministryMediaContent',
+      };
+      if (ministryMap[section]) {
+        const mEl = document.getElementById(ministryMap[section]);
+        if (mEl) mEl.innerText = content || '';
+      }
+
+      const socialMap = {
+        social_facebook: 'facebookLink',
+        social_youtube: 'youtubeLink',
+        social_instagram: 'instagramLink',
+        social_tiktok: 'tiktokLink',
+      };
+      if (socialMap[section]) {
+        const sEl = document.getElementById(socialMap[section]);
+        if (sEl && typeof content === 'string' && content.trim()) {
+          sEl.setAttribute('href', content.trim());
+        }
+      }
+    }
+
+    adminUpdateForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      adminSaveMsg.textContent = 'Saving…';
+      try {
+        await ensureAdminOrThrow();
+        const section = adminSectionSel.value;
+        const content = adminContentTa.value;
+        const data = await api('/content/update-section', {
+          method: 'PUT',
+          body: JSON.stringify({ section, content })
+        });
+        adminSaveMsg.textContent = '✅ ' + (data.message || 'Saved successfully!');
+        applyToPublic(section, content);
+        await loadStatsAndMessages();
+      } catch (err) {
+        adminSaveMsg.textContent = '❌ ' + err.message;
+      }
+    });
+
+    async function loadStatsAndMessages() {
+      await ensureAdminOrThrow();
+      const stats = await api('/admin/stats');
+      document.getElementById('admin-totalUsers').textContent = stats.totalUsers ?? '—';
+      document.getElementById('admin-totalMessages').textContent = stats.totalMessages ?? '—';
+      document.getElementById('admin-totalSections').textContent = stats.totalSections ?? '—';
+
+      const msgs = await api('/contact');
+      const hint = document.getElementById('admin-messages-hint');
+      const body = document.getElementById('admin-messages-body');
+      body.innerHTML = '';
+      hint.textContent = msgs.length ? '' : 'No messages yet.';
+      for (const m of msgs) {
+        const tr = document.createElement('tr');
+        const id = m && m._id ? String(m._id) : '';
+        tr.innerHTML = `
+          <td class="p-3">${escapeHtml(m.name || '')}</td>
+          <td class="p-3">${escapeHtml(m.email || '')}</td>
+          <td class="p-3">${escapeHtml(m.message || '')}</td>
+          <td class="p-3">${escapeHtml(fmtDate(m.createdAt))}</td>
+          <td class="p-3">
+            <button data-delete-id="${escapeHtml(id)}" class="border px-3 py-2 rounded-xl hover:bg-gray-50 font-bold text-red-700">
+              Delete
+            </button>
+          </td>
+        `;
+        body.appendChild(tr);
+      }
+
+      // Wire delete actions
+      body.querySelectorAll('button[data-delete-id]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const msgId = btn.getAttribute('data-delete-id') || '';
+          if (!msgId) return;
+          if (!confirm('Delete this message?')) return;
+          try {
+            await api('/contact/' + encodeURIComponent(msgId), { method: 'DELETE' });
+            await loadStatsAndMessages();
+            alert('✅ Contact message deleted successfully!');
+          } catch (e) {
+            alert('❌ Error: ' + e.message);
+          }
+        });
+      });
+    }
+
+    // ---------- Admin area panels ----------
+    const adminTabButtons = document.querySelectorAll('.admin-tab-btn');
+    const adminPanelSections = document.querySelectorAll('.admin-panel-section');
+
+    function setAdminTab(tabId) {
+      adminTabButtons.forEach((btn) => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.classList.toggle('bg-blue-900', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('bg-white', !isActive);
+      });
+      adminPanelSections.forEach((panel) => panel.classList.toggle('hidden', panel.id !== tabId));
+    }
+
+    adminTabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => setAdminTab(btn.dataset.tab));
+    });
+
+    setAdminTab('leadershipPanel');
+
+    const leaderForm = document.getElementById('leaderForm');
+    const leaderIdInput = document.getElementById('leaderId');
+    const leaderNameInput = document.getElementById('leaderName');
+    const leaderRoleInput = document.getElementById('leaderRole');
+    const leaderBioInput = document.getElementById('leaderBio');
+    const leaderProfilePicture = document.getElementById('leaderProfilePicture');
+    const leaderPhotoPreview = document.getElementById('leaderPhotoPreview');
+    const leaderCancelBtn = document.getElementById('leaderCancelBtn');
+    const leadersTable = document.getElementById('leadersTable');
+
+    function resetLeaderForm() {
+      leaderIdInput.value = '';
+      leaderNameInput.value = '';
+      leaderRoleInput.value = '';
+      leaderBioInput.value = '';
+      leaderProfilePicture.value = '';
+      leaderPhotoPreview.innerHTML = '';
+    }
+
+    async function loadLeaders() {
+      await ensureAdminOrThrow();
+      const leaders = await api('/leadership');
+      leadersTable.innerHTML = '';
+      for (const leader of leaders) {
+        const tr = document.createElement('tr');
+        const photo = leader.profilePicture ? `<img src="${resolveAssetUrl(leader.profilePicture)}" alt="${escapeHtml(leader.name)}" class="h-12 w-12 object-cover rounded-xl" />` : '<span class="text-gray-600">No photo</span>';
+        tr.innerHTML = `
+          <td class="p-3">${photo}</td>
+          <td class="p-3">${escapeHtml(leader.name)}</td>
+          <td class="p-3">${escapeHtml(leader.role)}</td>
+          <td class="p-3 flex flex-wrap gap-2">
+            <button type="button" class="border px-3 py-2 rounded-xl text-sm" data-action="edit">Edit</button>
+            <button type="button" class="border px-3 py-2 rounded-xl text-sm text-red-700" data-action="delete">Delete</button>
+          </td>
+        `;
+        tr.querySelector('[data-action="edit"]').addEventListener('click', () => {
+          leaderIdInput.value = leader._id;
+          leaderNameInput.value = leader.name || '';
+          leaderRoleInput.value = leader.role || '';
+          leaderBioInput.value = leader.bio || '';
+          leaderPhotoPreview.innerHTML = leader.profilePicture ? `<img src="${resolveAssetUrl(leader.profilePicture)}" alt="Profile" class="max-h-24 rounded-xl" />` : 'No existing photo';
+          setAdminTab('leadershipPanel');
+        });
+        tr.querySelector('[data-action="delete"]').addEventListener('click', async () => {
+          if (!confirm('Delete this leader?')) return;
+          try {
+            await api(`/leadership/${leader._id}`, { method: 'DELETE' });
+            await loadLeaders();
+            await loadPublicLeadership();
+            alert('✅ Leader deleted successfully!');
+          } catch (err) {
+            alert('❌ Error: ' + (err.message || 'Failed to delete leader.'));
+          }
+        });
+        leadersTable.appendChild(tr);
+      }
+    }
+
+    leaderForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData();
+      formData.append('name', leaderNameInput.value.trim());
+      formData.append('role', leaderRoleInput.value.trim());
+      formData.append('bio', leaderBioInput.value.trim());
+      if (leaderProfilePicture.files[0]) {
+        formData.append('profilePicture', leaderProfilePicture.files[0]);
+      }
+      try {
+        const id = leaderIdInput.value;
+        const isUpdate = !!id;
+        if (id) {
+          await api(`/leadership/${id}`, { method: 'PUT', body: formData });
+        } else {
+          await api('/leadership', { method: 'POST', body: formData });
+        }
+        resetLeaderForm();
+        await loadLeaders();
+        alert('✅ Leader ' + (isUpdate ? 'updated' : 'added') + ' successfully!');
+      } catch (err) {
+        alert('❌ Error: ' + err.message);
+      }
+    });
+
+    leaderCancelBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      resetLeaderForm();
+    });
+
+    const officialSelect = document.getElementById('officialSelect');
+    const officialName = document.getElementById('officialName');
+    const messageText = document.getElementById('messageText');
+    const messageForm = document.getElementById('messageForm');
+    const officialProfilePicture = document.getElementById('officialProfilePicture');
+    const officialPicturePreview = document.getElementById('officialPicturePreview');
+    const messageHint = document.getElementById('messageHint');
+
+    async function loadOfficialMessage() {
+      await ensureAdminOrThrow();
+      messageHint.textContent = '';
+      const official = officialSelect.value;
+      const payload = await api(`/messages/${encodeURIComponent(official)}`);
+      officialName.value = payload.name || '';
+      messageText.value = payload.message || '';
+      officialPicturePreview.innerHTML = payload.profilePicture ? `<img src="${resolveAssetUrl(payload.profilePicture)}" alt="${escapeHtml(official)}" class="max-h-24 rounded-xl" />` : 'No profile picture uploaded yet.';
+    }
+
+    officialSelect?.addEventListener('change', () => loadOfficialMessage().catch((err) => { messageHint.textContent = err.message; }));
+    messageForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const official = officialSelect.value;
+      const formData = new FormData();
+      formData.append('name', officialName.value.trim());
+      formData.append('message', messageText.value.trim());
+      if (officialProfilePicture.files[0]) {
+        formData.append('profilePicture', officialProfilePicture.files[0]);
+      }
+      try {
+        await api(`/messages/${encodeURIComponent(official)}`, { method: 'PUT', body: formData });
+        messageHint.textContent = '✅ Message saved successfully!';
+        alert('✅ Official message updated successfully!');
+        setTimeout(() => {
+          loadOfficialMessage().catch((err) => {
+            console.warn('Message updated, but refresh failed:', err);
+          });
+        }, 200);
+      } catch (err) {
+        messageHint.textContent = '❌ Error: ' + err.message;
+        alert('❌ Error: ' + err.message);
+      }
+    });
+
+    const galleryForm = document.getElementById('galleryForm');
+    const galleryIdInput = document.getElementById('galleryId');
+    const galleryCaption = document.getElementById('galleryCaption');
+    const galleryImage = document.getElementById('galleryImage');
+    const galleryImagePreview = document.getElementById('galleryImagePreview');
+    const galleryCancelBtn = document.getElementById('galleryCancelBtn');
+    const galleryHint = document.getElementById('galleryHint');
+    const galleryTable = document.getElementById('galleryTable');
+
+    function resetGalleryForm() {
+      galleryIdInput.value = '';
+      galleryCaption.value = '';
+      galleryImage.value = '';
+      galleryImagePreview.innerHTML = '';
+      galleryHint.textContent = '';
+    }
+
+    async function loadGallery() {
+      await ensureAdminOrThrow();
+      const items = await api('/gallery');
+      galleryTable.innerHTML = '';
+      for (const item of items) {
+        const tr = document.createElement('tr');
+        const preview = item.image ? `<img src="${resolveAssetUrl(item.image)}" alt="Gallery" class="h-12 w-20 object-cover rounded-xl" />` : '<span class="text-gray-600">No image</span>';
+        tr.innerHTML = `
+          <td class="p-3">${preview}</td>
+          <td class="p-3">${escapeHtml(item.caption)}</td>
+          <td class="p-3">${escapeHtml(fmtDate(item.createdAt))}</td>
+          <td class="p-3 flex flex-wrap gap-2">
+            <button type="button" class="border px-3 py-2 rounded-xl text-sm" data-action="edit">Edit</button>
+            <button type="button" class="border px-3 py-2 rounded-xl text-sm text-red-700" data-action="delete">Delete</button>
+          </td>
+        `;
+        tr.querySelector('[data-action="edit"]').addEventListener('click', () => {
+          galleryIdInput.value = item._id;
+          galleryCaption.value = item.caption || '';
+          galleryImagePreview.innerHTML = item.image ? `<img src="${resolveAssetUrl(item.image)}" alt="Gallery" class="max-h-24 rounded-xl" />` : 'No image currently uploaded.';
+          setAdminTab('galleryPanel');
+        });
+        tr.querySelector('[data-action="delete"]').addEventListener('click', async () => {
+          if (!confirm('Delete this gallery item?')) return;
+          try {
+            await api(`/gallery/${item._id}`, { method: 'DELETE' });
+            await loadGallery();
+            await loadPublicGallery();
+            alert('✅ Gallery image deleted successfully!');
+          } catch (err) {
+            alert('❌ Error: ' + (err.message || 'Failed to delete gallery item.'));
+          }
+        });
+        galleryTable.appendChild(tr);
+      }
+    }
+
+    galleryForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData();
+      formData.append('caption', galleryCaption.value.trim());
+      if (galleryImage.files[0]) {
+        formData.append('image', galleryImage.files[0]);
+      }
+      try {
+        const id = galleryIdInput.value;
+        const isUpdate = !!id;
+        if (id) {
+          await api(`/gallery/${id}`, { method: 'PUT', body: formData });
+        } else {
+          await api('/gallery', { method: 'POST', body: formData });
+        }
+        resetGalleryForm();
+        await loadGallery();
+        galleryHint.textContent = '✅ Gallery image ' + (isUpdate ? 'updated' : 'added') + ' successfully!';
+        alert('✅ Gallery image ' + (isUpdate ? 'updated' : 'added') + ' successfully!');
+      } catch (err) {
+        galleryHint.textContent = '❌ Error: ' + err.message;
+        alert('❌ Error: ' + err.message);
+      }
+    });
+
+    galleryCancelBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      resetGalleryForm();
+    });
+
+    const downloadForm = document.getElementById('downloadForm');
+    const downloadIdInput = document.getElementById('downloadId');
+    const downloadTitle = document.getElementById('downloadTitle');
+    const downloadDescription = document.getElementById('downloadDescription');
+    const downloadFile = document.getElementById('downloadFile');
+    const downloadFilePreview = document.getElementById('downloadFilePreview');
+    const downloadCancelBtn = document.getElementById('downloadCancelBtn');
+    const downloadHint = document.getElementById('downloadHint');
+    const downloadsTable = document.getElementById('downloadsTable');
+
+    function resetDownloadForm() {
+      downloadIdInput.value = '';
+      downloadTitle.value = '';
+      downloadDescription.value = '';
+      downloadFile.value = '';
+      downloadFilePreview.innerHTML = '';
+      downloadHint.textContent = '';
+    }
+
+    async function loadDownloads() {
+      await ensureAdminOrThrow();
+      const items = await api('/downloads');
+      downloadsTable.innerHTML = '';
+      for (const item of items) {
+        const tr = document.createElement('tr');
+        const fileLink = item.document ? `<a href="${item.document}" target="_blank" class="text-blue-700 hover:underline">${escapeHtml(item.filename || 'Download')}</a>` : '<span class="text-gray-600">No file</span>';
+        tr.innerHTML = `
+          <td class="p-3">${escapeHtml(item.title)}</td>
+          <td class="p-3">${escapeHtml(item.description)}</td>
+          <td class="p-3">${fileLink}</td>
+          <td class="p-3 flex flex-wrap gap-2">
+            <button type="button" class="border px-3 py-2 rounded-xl text-sm" data-action="edit">Edit</button>
+            <button type="button" class="border px-3 py-2 rounded-xl text-sm text-red-700" data-action="delete">Delete</button>
+          </td>
+        `;
+        tr.querySelector('[data-action="edit"]').addEventListener('click', () => {
+          downloadIdInput.value = item._id;
+          downloadTitle.value = item.title || '';
+          downloadDescription.value = item.description || '';
+          downloadFilePreview.innerHTML = item.filename ? `Current file: ${escapeHtml(item.filename)}` : 'No file currently uploaded.';
+          setAdminTab('downloadsPanel');
+        });
+        tr.querySelector('[data-action="delete"]').addEventListener('click', async () => {
+          if (!confirm('Delete this document?')) return;
+          try {
+            await api(`/downloads/${item._id}`, { method: 'DELETE' });
+            await loadDownloads();
+            await loadPublicDownloads();
+            alert('✅ Download deleted successfully!');
+          } catch (err) {
+            alert('❌ Error: ' + (err.message || 'Failed to delete download.'));
+          }
+        });
+        downloadsTable.appendChild(tr);
+      }
+    }
+
+    downloadForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData();
+      formData.append('title', downloadTitle.value.trim());
+      formData.append('description', downloadDescription.value.trim());
+      if (downloadFile.files[0]) {
+        formData.append('document', downloadFile.files[0]);
+      }
+      try {
+        const id = downloadIdInput.value;
+        const isUpdate = !!id;
+        if (id) {
+          await api(`/downloads/${id}`, { method: 'PUT', body: formData });
+        } else {
+          await api('/downloads', { method: 'POST', body: formData });
+        }
+        resetDownloadForm();
+        await loadDownloads();
+        downloadHint.textContent = '✅ Download ' + (isUpdate ? 'updated' : 'added') + ' successfully!';
+        alert('✅ Download ' + (isUpdate ? 'updated' : 'added') + ' successfully!');
+      } catch (err) {
+        downloadHint.textContent = '❌ Error: ' + err.message;
+        alert('❌ Error: ' + err.message);
+      }
+    });
+
+    downloadCancelBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      resetDownloadForm();
+    });
+
+    const adminSearchForm = document.getElementById('adminSearchForm');
+    const adminSearchQuery = document.getElementById('adminSearchQuery');
+    const searchResults = document.getElementById('searchResults');
+
+    adminSearchForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const query = adminSearchQuery.value.trim();
+      if (!query) return;
+      searchResults.textContent = 'Searching…';
+      try {
+        const results = await api(`/search/${encodeURIComponent(query)}`);
+        renderSearchResults(results);
+      } catch (err) {
+        searchResults.innerHTML = '<div class="text-red-600 font-semibold">❌ Error: ' + err.message + '</div>';
+      }
+    });
+
+    function renderSearchResults(results) {
+      searchResults.innerHTML = '';
+      const sections = results.sections || [];
+      const leaders = results.leaders || [];
+      const messages = results.messages || [];
+      const downloads = results.downloads || [];
+      const summary = document.createElement('div');
+      summary.className = 'text-gray-600 mb-4';
+      summary.textContent = `Found ${sections.length} sections, ${leaders.length} leaders, ${messages.length} official messages, ${downloads.length} downloads.`;
+      searchResults.appendChild(summary);
+      if (sections.length) {
+        const sectionList = document.createElement('div');
+        sectionList.innerHTML = `<h4 class="font-bold mb-2">Sections</h4>${sections.map((item) => `<div class="mb-2"><strong>${escapeHtml(item.name)}</strong>: ${escapeHtml(item.content || '')}</div>`).join('')}`;
+        searchResults.appendChild(sectionList);
+      }
+      if (leaders.length) {
+        const leaderList = document.createElement('div');
+        leaderList.innerHTML = `<h4 class="font-bold mb-2">Leaders</h4>${leaders.map((item) => `<div class="mb-2"><strong>${escapeHtml(item.name)}</strong> (${escapeHtml(item.role)}): ${escapeHtml(item.bio || '')}</div>`).join('')}`;
+        searchResults.appendChild(leaderList);
+      }
+      if (messages.length) {
+        const messagesList = document.createElement('div');
+        messagesList.innerHTML = `<h4 class="font-bold mb-2">Official Messages</h4>${messages.map((item) => `<div class="mb-2"><strong>${escapeHtml(item.official)}</strong>: ${escapeHtml(item.message || '')}</div>`).join('')}`;
+        searchResults.appendChild(messagesList);
+      }
+      if (downloads.length) {
+        const downloadList = document.createElement('div');
+        downloadList.innerHTML = `<h4 class="font-bold mb-2">Downloads</h4>${downloads.map((item) => `<div class="mb-2"><strong>${escapeHtml(item.title)}</strong>: ${escapeHtml(item.description || '')}</div>`).join('')}`;
+        searchResults.appendChild(downloadList);
+      }
+      if (!sections.length && !leaders.length && !messages.length && !downloads.length) {
+        searchResults.innerHTML = '<div class="text-gray-600">No results found.</div>';
+      }
+    }
+
+    async function loadAdminAreaData() {
+      await Promise.all([
+        loadLeaders().catch(() => {}),
+        loadOfficialMessage().catch(() => {}),
+        loadGallery().catch(() => {}),
+        loadDownloads().catch(() => {})
+      ]);
+    }
+
+    // Departments dropdown (desktop)
+    const deptToggle = document.getElementById('departments-toggle');
+    const deptMenu = document.getElementById('departments-menu');
+    const deptIcon = document.getElementById('departments-icon');
+    if (deptToggle && deptMenu) {
+      deptToggle.addEventListener('click', () => {
+        deptMenu.classList.toggle('hidden');
+        if (deptIcon) deptIcon.textContent = deptMenu.classList.contains('hidden') ? '▾' : '▴';
+      });
+      document.addEventListener('click', (e) => {
+        if (!deptMenu.contains(e.target) && e.target !== deptToggle) {
+          deptMenu.classList.add('hidden');
+          if (deptIcon) deptIcon.textContent = '▾';
+        }
+      });
+    }
+
+    // About dropdown (desktop)
+    const aboutToggle = document.getElementById('about-toggle');
+    const aboutMenu = document.getElementById('about-menu');
+    const aboutIcon = document.getElementById('about-icon');
+    if (aboutToggle && aboutMenu) {
+      aboutToggle.addEventListener('click', () => {
+        aboutMenu.classList.toggle('hidden');
+        if (aboutIcon) aboutIcon.textContent = aboutMenu.classList.contains('hidden') ? '▾' : '▴';
+      });
+      document.addEventListener('click', (e) => {
+        if (!aboutMenu.contains(e.target) && e.target !== aboutToggle) {
+          aboutMenu.classList.add('hidden');
+          if (aboutIcon) aboutIcon.textContent = '▾';
+        }
+      });
+    }
+
+    // Load ministry + social link content (public)
+    async function loadPublicExtra() {
+      const map = [
+        ['ministry_youth', 'ministryYouthContent'],
+        ['ministry_music', 'ministryMusicContent'],
+        ['ministry_stewardship', 'ministryStewardshipContent'],
+        ['ministry_children', 'ministryChildrenContent'],
+        ['ministry_women', 'ministryWomenContent'],
+        ['ministry_men', 'ministryMenContent'],
+        ['ministry_media', 'ministryMediaContent'],
+      ];
+      for (const [section, elId] of map) {
+        try {
+          const res = await fetch(API + '/content/' + encodeURIComponent(section));
+          const data = await res.json();
+          const el = document.getElementById(elId);
+          if (el && data && data.content) el.innerText = data.content;
+        } catch {}
+      }
+
+      const socials = [
+        ['social_facebook', 'facebookLink'],
+        ['social_youtube', 'youtubeLink'],
+        ['social_instagram', 'instagramLink'],
+        ['social_tiktok', 'tiktokLink'],
+      ];
+      for (const [section, elId] of socials) {
+        try {
+          const res = await fetch(API + '/content/' + encodeURIComponent(section));
+          const data = await res.json();
+          const el = document.getElementById(elId);
+          if (el && data && typeof data.content === 'string' && data.content.trim()) {
+            el.setAttribute('href', data.content.trim());
+          }
+        } catch {}
+      }
+
+      // Vision content
+      try {
+        const res = await fetch(API + '/content/' + encodeURIComponent('vision'));
+        const data = await res.json();
+        const el = document.getElementById('visionContent');
+        if (el && data && data.content) el.innerText = data.content;
+      } catch {}
+
+      // Leadership content
+      await loadPublicLeadership();
+      await loadPublicMessage('chairman', 'chairman-container');
+      await loadPublicMessage('executive-secretary', 'secretary-container');
+      await loadPublicMessage('treasurer', 'treasurer-container');
+      await loadPublicDownloads();
+      await loadPublicGallery();
+    }
+
+    async function loadPublicGallery() {
+      try {
+        const res = await fetch(API + '/gallery');
+        const gallery = await res.json();
+        const container = document.getElementById('gallery-container');
+        if (!container) return;
+        if (!gallery.length) {
+          container.innerHTML = '<div class="text-center text-gray-600 col-span-full">No gallery images have been added yet.</div>';
+          return;
+        }
+        container.innerHTML = gallery.map((item) => `
+          <div class="bg-white rounded-3xl shadow-lg overflow-hidden">
+            ${item.image ? `<img src="${resolveAssetUrl(item.image)}" alt="${escapeHtml(item.caption || 'Gallery image')}" class="w-full h-72 object-cover" />` : ''}
+            <div class="p-6">
+              <h3 class="text-2xl font-bold mb-2">${escapeHtml(item.caption || 'Photo')}</h3>
+              <p class="text-gray-700">${escapeHtml(item.caption || 'Photo from the church gallery.')}</p>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error('Error loading gallery:', err);
+      }
+    }
+
+    async function loadPublicLeadership() {
+      try {
+        const res = await fetch(API + '/leadership');
+        const leaders = await res.json();
+        const container = document.getElementById('leadership-container');
+        if (!container) return;
+        container.innerHTML = leaders.length
+          ? leaders.map((leader) => `
+              <div class="bg-gray-100 rounded-3xl p-8 shadow-lg text-center">
+                ${leader.profilePicture ? `<img src="${resolveAssetUrl(leader.profilePicture)}" alt="${escapeHtml(leader.name)}" class="mx-auto mb-6 h-40 w-40 object-cover rounded-full" />` : ''}
+                <h3 class="text-2xl font-bold mb-2">${escapeHtml(leader.name)}</h3>
+                <p class="text-lg text-yellow-700 font-semibold mb-4">${escapeHtml(leader.role)}</p>
+                <p class="text-gray-700">${escapeHtml(leader.bio || '')}</p>
+              </div>
+            `).join('')
+          : '<div class="text-center text-gray-600">No leadership members added yet.</div>';
+      } catch (err) {
+        console.error('Error loading leadership:', err);
+      }
+    }
+
+    async function loadPublicMessage(official, containerId) {
+      try {
+        const res = await fetch(API + '/messages/' + encodeURIComponent(official));
+        const data = await res.json();
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const officialName = data.name?.trim() || official.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+        container.innerHTML = `<div class="max-w-3xl mx-auto bg-white rounded-3xl p-8 shadow-lg">
+          ${data.profilePicture ? `<img src="${resolveAssetUrl(data.profilePicture)}" alt="${escapeHtml(officialName)}" class="mx-auto mb-6 h-40 w-40 object-cover rounded-full" />` : ''}
+          <h3 class="text-2xl font-bold mb-2">${escapeHtml(officialName)}</h3>
+          <p class="text-lg text-gray-700">${escapeHtml(data.message || 'No message yet.')}</p>
+        </div>`;
+      } catch (err) {
+        console.error(`Error loading ${official} message:`, err);
+      }
+    }
+
+    async function loadPublicDownloads() {
+      try {
+        const res = await fetch(API + '/downloads');
+        const downloads = await res.json();
+        const container = document.getElementById('downloads-container');
+        if (!container) return;
+        if (!downloads.length) {
+          container.innerHTML = '<div class="text-center text-gray-600">No downloads available yet.</div>';
+          return;
+        }
+        container.innerHTML = `<div class="space-y-6">${downloads.map((item) => `
+          <div class="bg-gray-100 rounded-3xl p-6 shadow-lg">
+            <h3 class="text-2xl font-bold mb-2">${escapeHtml(item.title)}</h3>
+            <p class="text-gray-700 mb-4">${escapeHtml(item.description || '')}</p>
+            ${item.document ? `<a href="${resolveAssetUrl(item.document)}" target="_blank" class="bg-blue-900 text-white px-6 py-3 rounded-xl inline-block">Download</a>` : '<span class="text-gray-600">No file available.</span>'}
+          </div>
+        `).join('')}</div>`;
+      } catch (err) {
+        console.error('Error loading downloads:', err);
+      }
+    }
+
+    // On load, keep admin hidden unless already logged in as admin,
+    // and support /admin direct access from the public site URL.
+    const isAdminRoute = window.location.pathname === '/admin';
+    if (isAdminRoute) {
+      showSection('admin');
+      bootAdmin()
+        .then((isAdmin) => {
+          if (!isAdmin) openModal();
+        })
+        .catch(() => openModal());
+    } else {
+      bootAdmin().catch(() => {});
+    }
+    loadPublicExtra().catch(() => {});
+  })();
+</script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

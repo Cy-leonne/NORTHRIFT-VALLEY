@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>North Rift Valley Church</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    nav a { margin: 0 1rem; text-decoration: none; color: darkgreen; }
+    section { margin-top: 2rem; }
+    h1, h2 { color: darkgreen; }
+    form input, form textarea { display: block; margin: 0.5rem 0; width: 300px; }
+    form button { padding: 0.5rem 1rem; background: darkgreen; color: white; border: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#departments">Departments</a>
+    <a href="#mission">Mission</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="home">
+    <h1>Welcome to North Rift Valley Church</h1>
+    <p>We are a community of believers committed to worship, fellowship, and service.</p>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p id="aboutContent">Loading...</p>
+  </section>
+
+  <section id="departments">
+    <h2>Departments</h2>
+    <p id="departmentsContent">Loading...</p>
+  </section>
+
+  <section id="mission">
+    <h2>Our Mission</h2>
+    <p id="missionContent">Loading...</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <input type="email" id="email" placeholder="Your Email" required />
+      <textarea id="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <script>
+    async function loadSection(name) {
+      const res = await fetch(`/content/${name}`);
+      const data = await res.json();
+      document.getElementById(name + 'Content').innerText = data.content || 'Not available';
+    }
+    ['about', 'departments', 'mission'].forEach(loadSection);
+
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+
+      const res = await fetch('/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message })
+      });
+      const data = await res.json();
+      alert(data.message || 'Message submitted!');
+    });
+  </script>
+</body>
+</html>
